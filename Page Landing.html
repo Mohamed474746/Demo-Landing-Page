@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - متجري</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            display: flex;
+            min-height: 90vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+            padding: 30px 0;
+            position: relative;
+        }
+
+        .sidebar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, #3498db, #e74c3c, #f39c12);
+        }
+
+        .logo {
+            text-align: center;
+            padding: 0 20px 30px;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+            margin-bottom: 30px;
+        }
+
+        .logo i {
+            font-size: 50px;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+
+        .logo h2 {
+            color: white;
+            font-size: 24px;
+        }
+
+        .nav-item {
+            padding: 15px 30px;
+            color: #ecf0f1;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 16px;
+            border-right: 4px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: rgba(52, 152, 219, 0.2);
+            border-right-color: #3498db;
+            padding-right: 35px;
+        }
+
+        .nav-item.active {
+            background: rgba(52, 152, 219, 0.3);
+            border-right-color: #3498db;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            width: 25px;
+        }
+
+        .logout {
+            color: #e74c3c;
+            margin-top: auto;
+        }
+
+        .logout:hover {
+            border-right-color: #e74c3c;
+            background: rgba(231, 76, 60, 0.2);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .welcome {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(56, 239, 125, 0.4);
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            padding: 25px;
+            border-radius: 15px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255,255,255,0.1);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+
+        .stat-card:hover::before {
+            left: 100%;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .stat-card.green {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .stat-card.orange {
+            background: linear-gradient(135deg, #f2994a 0%, #f2c94c 100%);
+        }
+
+        .stat-card.pink {
+            background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+        }
+
+        .stat-card.blue {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .stat-card h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .stat-card .value {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .change {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .stat-card .change.positive {
+            color: #a7ffeb;
+        }
+
+        /* Orders Table */
+        .orders-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-header h2 {
+            font-size: 24px;
+            color: #2c3e50;
+        }
+
+        .search-box {
+            padding: 10px 20px;
+            border: 2px solid #ecf0f1;
+            border-radius: 10px;
+            font-size: 14px;
+            width: 250px;
+            transition: all 0.3s;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #ecf0f1;
+            text-align: right;
+        }
+
+        tbody tr {
+            transition: all 0.3s;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+            transform: scale(1.01);
+        }
+
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-badge.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-badge.completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-badge.cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .btn-action {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0 3px;
+            transition: all 0.3s;
+        }
+
+        .btn-details {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-cancel {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-action:hover {
+            transform: scale(1.1);
+        }
+
+        /* Products Section */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .product-card:hover .product-image::after {
+            opacity: 1;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #27ae60;
+            margin-bottom: 15px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .product-actions button {
+            flex: 1;
+        }
+
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            transition: all 0.5s;
+        }
+
+        .notification.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .notification.success {
+            border-right: 5px solid #27ae60;
+        }
+
+        .notification.error {
+            border-right: 5px solid #e74c3c;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .loading.show {
+            display: flex;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-store"></i>
+                <h2>متجري الإلكتروني</h2>
+            </div>
+            
+            <div class="nav-item active" onclick="showSection('overview')">
+                <i class="fas fa-home"></i>
+                <span>الرئيسية</span>
+            </div>
+            
+            <div class="nav-item" onclick="showSection('orders')">
+                <i class="fas fa-shopping-bag"></i>
+                <span>طلباتي</span>
+            </div>
+            
+            <div class="nav-item" onclick="showSection('products')">
+                <i class="fas fa-box"></i>
+                <span>المنتجات</span>
+            </div>
+            
+            <div class="nav-item">
+                <i class="fas fa-chart-line"></i>
+                <span>التقارير</span>
+            </div>
+            
+            <div class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>العملاء</span>
+            </div>
+            
+            <div class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>الإعدادات</span>
+            </div>
+            
+            <div class="nav-item logout" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>تسجيل الخروج</span>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1 class="welcome">مرحباً بعودتك، أحمد! 👋</h1>
+                <div class="header-actions">
+                    <button class="btn btn-success" onclick="newOrder()">
+                        <i class="fas fa-plus"></i>
+                        طلب جديد
+                    </button>
+                    <button class="btn btn-primary" onclick="browseProducts()">
+                        <i class="fas fa-shopping-cart"></i>
+                        تصفح المنتجات
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card green">
+                    <h3>إجمالي الأرباح</h3>
+                    <div class="value">3,547 ج.م</div>
+                    <div class="change positive">
+                        <i class="fas fa-arrow-up"></i> +12.5% من الشهر الماضي
+                    </div>
+                </div>
+                
+                <div class="stat-card orange">
+                    <h3>الأرباح المتوقعة</h3>
+                    <div class="value">2,891 ج.م</div>
+                    <div class="change positive">
+                        <i class="fas fa-arrow-up"></i> +8.3% من الشهر الماضي
+                    </div>
+                </div>
+                
+                <div class="stat-card pink">
+                    <h3>الطلبات المتوقعة</h3>
+                    <div class="value">24</div>
+                    <div class="change positive">
+                        <i class="fas fa-arrow-up"></i> +15.7% من الشهر الماضي
+                    </div>
+                </div>
+                
+                <div class="stat-card blue">
+                    <h3>إجمالي الطلبات</h3>
+                    <div class="value">47</div>
+                    <div class="change positive">
+                        <i class="fas fa-arrow-up"></i> +22.4% من الشهر الماضي
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div class="orders-section" id="ordersSection">
+                <div class="section-header">
+                    <h2>طلباتي الأخيرة</h2>
+                    <input type="text" class="search-box" placeholder="بحث عن طلب..." id="searchBox">
+                </div>
+
+                <table id="ordersTable">
+                    <thead>
+                        <tr>
+                            <th>رقم الطلب</th>
+                            <th>الحالة</th>
+                            <th>التاريخ</th>
+                            <th>المبلغ</th>
+                            <th>التفاصيل</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#ORD-1234</td>
+                            <td><span class="status-badge completed">مكتمل</span></td>
+                            <td>2024-12-28</td>
+                            <td>450 ج.م</td>
+                            <td>هودي أديداس - مقاس L</td>
+                            <td>
+                                <button class="btn-action btn-details" onclick="viewDetails('#ORD-1234')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-1235</td>
+                            <td><span class="status-badge pending">قيد المعالجة</span></td>
+                            <td>2024-12-29</td>
+                            <td>380 ج.م</td>
+                            <td>هودي ريال مدريد - مقاس M</td>
+                            <td>
+                                <button class="btn-action btn-details" onclick="viewDetails('#ORD-1235')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-action btn-cancel" onclick="cancelOrder('#ORD-1235')">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-1236</td>
+                            <td><span class="status-badge pending">قيد المعالجة</span></td>
+                            <td>2024-12-29</td>
+                            <td>420 ج.م</td>
+                            <td>هودي برشلونة - مقاس XL</td>
+                            <td>
+                                <button class="btn-action btn-details" onclick="viewDetails('#ORD-1236')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-action btn-cancel" onclick="cancelOrder('#ORD-1236')">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Products Section -->
+            <div class="orders-section" id="productsSection" style="display:none;">
+                <div class="section-header">
+                    <h2>أفضل المنتجات مبيعاً</h2>
+                    <input type="text" class="search-box" placeholder="بحث عن منتج...">
+                </div>
+
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>هودي الأهلي المصري</h3>
+                            <div class="product-price">450 ج.م</div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary" onclick="addToCart('هودي الأهلي')">
+                                    <i class="fas fa-cart-plus"></i>
+                                </button>
+                                <button class="btn btn-success" onclick="quickView('هودي الأهلي')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>هودي ريال مدريد</h3>
+                            <div class="product-price">380 ج.م</div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary" onclick="addToCart('هودي ريال')">
+                                    <i class="fas fa-cart-plus"></i>
+                                </button>
+                                <button class="btn btn-success" onclick="quickView('هودي ريال')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>هودي برشلونة</h3>
+                            <div class="product-price">420 ج.م</div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary" onclick="addToCart('هودي برشلونة')">
+                                    <i class="fas fa-cart-plus"></i>
+                                </button>
+                                <button class="btn btn-success" onclick="quickView('هودي برشلونة')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>هودي CR7 الخاص</h3>
+                            <div class="product-price">550 ج.م</div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary" onclick="addToCart('هودي CR7')">
+                                    <i class="fas fa-cart-plus"></i>
+                                </button>
+                                <button class="btn btn-success" onclick="quickView('هودي CR7')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle" style="font-size: 24px; color: #27ae60;"></i>
+        <span id="notificationText">تم بنجاح!</span>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <script>
+        // Search functionality
+        document.getElementById('searchBox').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('#ordersTable tbody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        });
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            notificationText.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Show loading
+        function showLoading() {
+            document.getElementById('loading').classList.add('show');
+            setTimeout(() => {
+                document.getElementById('loading').classList.remove('show');
+            }, 1500);
+        }
+
+        // Navigation
+        function showSection(section) {
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            
+            if (section === 'orders' || section === 'overview') {
+                document.getElementById('ordersSection').style.display = 'block';
+                document.getElementById('productsSection').style.display = 'none';
+            } else if (section === 'products') {
+                document.getElementById('ordersSection').style.display = 'none';
+                document.getElementById('productsSection').style.display = 'block';
+            }
+        }
+
+        // Button actions
+        function newOrder() {
+            showLoading();
+            setTimeout(() => {
+                showNotification('جاري تحويلك لصفحة الطلب الجديد...', 'success');
+            }, 1500);
+        }
+
+        function browseProducts() {
+            document.getElementById('ordersSection').style.display = 'none';
+            document.getElementById('productsSection').style.display = 'block';
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            navItems[2].classList.add('active');
+        }
+
+        function viewDetails(orderId) {
+            showNotification(`عرض تفاصيل الطلب ${orderId}`, 'success');
+        }
+
+        function cancelOrder(orderId) {
+            if (confirm(`هل أنت متأكد من إلغاء الطلب ${orderId}؟`)) {
+                showLoading();
+                setTimeout(() => {
+                    showNotification(`تم إلغاء الطلب ${orderId} بنجاح`, 'success');
+                }, 1500);
+            }
+        }
+
+        function addToCart(productName) {
+            showNotification(`تمت إضافة ${productName} إلى السلة`, 'success');
+        }
+
+        function quickView(productName) {
+            showNotification(`عرض سريع لـ ${productName}`, 'success');
+        }
+
+        function logout() {
+            if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                showLoading();
+                setTimeout(() => {
+                    showNotification('تم تسجيل الخروج بنجاح', 'success');
+                }, 1500);
+            }
+        }
+
+        // Animate stats on load
+        window.addEventListener('load', () => {
+            const statCards = document.querySelectorAll('.stat-card');
+            statCards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.transition = 'all 0.5s';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 50);
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>

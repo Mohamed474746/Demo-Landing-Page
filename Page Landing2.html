@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الهدايا الإلكتروني</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: 70px;
+            height: 100vh;
+            background: white;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+            z-index: 1000;
+        }
+
+        .sidebar-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 24px;
+        }
+
+        .sidebar-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .sidebar-icon.home { color: #00a6a6; background: #e6f7f7; }
+        .sidebar-icon.cart { color: #ff6b35; background: #ffe8e0; }
+        .sidebar-icon.diamond { color: #00d4ff; background: #e0f7ff; }
+        .sidebar-icon.star { color: #ffd700; background: #fff9e0; }
+        .sidebar-icon.heart { color: #ff4757; background: #ffe5e8; }
+        .sidebar-icon.truck { color: #ff8c42; background: #fff0e6; }
+        .sidebar-icon.info { color: #00d4ff; background: #e0f7ff; }
+        .sidebar-icon.shopping { color: #8e44ad; background: #f4e6ff; }
+        .sidebar-icon.bell { color: #f1c40f; background: #fffacd; }
+        .sidebar-icon.dollar { color: #27ae60; background: #e6f7ed; }
+        .sidebar-icon.settings { color: #95a5a6; background: #f0f0f0; }
+        .sidebar-icon.logout { color: #e74c3c; background: #ffe6e6; }
+
+        /* Main Content */
+        .main-content {
+            margin-right: 90px;
+            padding: 30px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .welcome-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .welcome-text h1 {
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .welcome-text p {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            color: white;
+        }
+
+        .btn-teal {
+            background: #00a6a6;
+        }
+
+        .btn-teal:hover {
+            background: #008888;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 166, 166, 0.3);
+        }
+
+        .btn-primary {
+            background: #3498db;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+            min-height: 140px;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.1);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .stat-card.green {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .stat-card.orange {
+            background: linear-gradient(135deg, #f2994a 0%, #f2c94c 100%);
+        }
+
+        .stat-card.pink {
+            background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+        }
+
+        .stat-card.blue {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .stat-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 60px;
+            opacity: 0.3;
+        }
+
+        .stat-card h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            opacity: 0.95;
+        }
+
+        .stat-card .value {
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        /* Products Section */
+        .products-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-header h2 {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .section-header p {
+            color: #95a5a6;
+            font-size: 15px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid #f0f0f0;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff4757;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 17px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            height: 45px;
+            overflow: hidden;
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #27ae60;
+            margin-bottom: 15px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-add {
+            flex: 1;
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-add:hover {
+            background: #2980b9;
+        }
+
+        .btn-fav {
+            width: 45px;
+            background: #ecf0f1;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #95a5a6;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .btn-fav:hover {
+            background: #ff4757;
+            color: white;
+        }
+
+        /* Sidebar Section */
+        .sidebar-section {
+            position: fixed;
+            left: 30px;
+            top: 120px;
+            width: 320px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .video-card {
+            position: relative;
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .video-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .play-button {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #667eea;
+        }
+
+        .info-cards {
+            padding: 20px;
+        }
+
+        .info-card {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .info-card:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .info-card i {
+            font-size: 24px;
+            color: #3498db;
+        }
+
+        .info-card .text {
+            flex: 1;
+        }
+
+        .info-card .title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 3px;
+        }
+
+        .info-card .subtitle {
+            font-size: 13px;
+            color: #7f8c8d;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 7px 25px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 1400px) {
+            .sidebar-section {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 60px;
+            }
+
+            .main-content {
+                margin-right: 70px;
+                padding: 15px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .welcome-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-icon home">
+            <i class="fas fa-home"></i>
+        </div>
+        <div class="sidebar-icon cart">
+            <i class="fas fa-shopping-bag"></i>
+        </div>
+        <div class="sidebar-icon diamond">
+            <i class="fas fa-gem"></i>
+        </div>
+        <div class="sidebar-icon star">
+            <i class="fas fa-star"></i>
+        </div>
+        <div class="sidebar-icon heart">
+            <i class="fas fa-heart"></i>
+        </div>
+        <div class="sidebar-icon truck">
+            <i class="fas fa-truck"></i>
+        </div>
+        <div class="sidebar-icon info">
+            <i class="fas fa-info-circle"></i>
+        </div>
+        <div class="sidebar-icon shopping">
+            <i class="fas fa-shopping-cart"></i>
+        </div>
+        <div class="sidebar-icon bell">
+            <i class="fas fa-bell"></i>
+        </div>
+        <div class="sidebar-icon dollar">
+            <i class="fas fa-dollar-sign"></i>
+        </div>
+        <div class="sidebar-icon settings">
+            <i class="fas fa-cog"></i>
+        </div>
+        <div class="sidebar-icon logout">
+            <i class="fas fa-sign-out-alt"></i>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="header">
+            <div class="welcome-section">
+                <div class="welcome-text">
+                    <h1>Welcome back!</h1>
+                    <p>Quick overview & tips for you!</p>
+                </div>
+                <div class="header-buttons">
+                    <button class="btn btn-teal">
+                        <i class="fas fa-plus"></i>
+                        New Order
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-shopping-cart"></i>
+                        Browse Products
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card green">
+                <i class="fas fa-dollar-sign stat-icon"></i>
+                <h3>All Profit</h3>
+                <div class="value">0 EGP</div>
+            </div>
+
+            <div class="stat-card orange">
+                <i class="fas fa-chart-line stat-icon"></i>
+                <h3>Expected Profit</h3>
+                <div class="value">0 EGP</div>
+            </div>
+
+            <div class="stat-card pink">
+                <h3>Expected Orders</h3>
+                <div class="value">0</div>
+            </div>
+
+            <div class="stat-card blue">
+                <i class="fas fa-shopping-bag stat-icon"></i>
+                <h3>Orders</h3>
+                <div class="value">0</div>
+            </div>
+        </div>
+
+        <!-- Products Section -->
+        <div class="products-section">
+            <div class="section-header">
+                <h2>Best Selling products</h2>
+                <p>Last 30 days</p>
+            </div>
+
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400" alt="Hoodie">
+                        <span class="product-badge">HOT</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>هودي الأهلي المصري - مقاس L</h3>
+                        <div class="product-price">450 EGP</div>
+                        <div class="product-actions">
+                            <button class="btn-add">
+                                <i class="fas fa-cart-plus"></i> أضف للسلة
+                            </button>
+                            <button class="btn-fav">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=400" alt="Hoodie">
+                        <span class="product-badge">NEW</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>هودي ريال مدريد - مقاس M</h3>
+                        <div class="product-price">380 EGP</div>
+                        <div class="product-actions">
+                            <button class="btn-add">
+                                <i class="fas fa-cart-plus"></i> أضف للسلة
+                            </button>
+                            <button class="btn-fav">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=400" alt="Hoodie">
+                    </div>
+                    <div class="product-info">
+                        <h3>هودي برشلونة - Spotify Edition</h3>
+                        <div class="product-price">420 EGP</div>
+                        <div class="product-actions">
+                            <button class="btn-add">
+                                <i class="fas fa-cart-plus"></i> أضف للسلة
+                            </button>
+                            <button class="btn-fav">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=400" alt="Hoodie">
+                        <span class="product-badge">SALE</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>هودي CR7 الخاص - Limited Edition</h3>
+                        <div class="product-price">550 EGP</div>
+                        <div class="product-actions">
+                            <button class="btn-add">
+                                <i class="fas fa-cart-plus"></i> أضف للسلة
+                            </button>
+                            <button class="btn-fav">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Section (Right) -->
+    <div class="sidebar-section">
+        <div class="video-card">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" alt="Tutorial">
+            <div class="play-button">
+                <i class="fas fa-play"></i>
+            </div>
+        </div>
+        <div class="info-cards">
+            <div class="info-card">
+                <i class="fas fa-video"></i>
+                <div class="text">
+                    <div class="title">فيديو عن الطبيعة</div>
+                    <div class="subtitle">شاهد الآن</div>
+                </div>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-trophy"></i>
+                <div class="text">
+                    <div class="title">Material images 2024</div>
+                    <div class="subtitle">احصل عليها الآن</div>
+                </div>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-images"></i>
+                <div class="text">
+                    <div class="title">Material images</div>
+                    <div class="subtitle">مكتبة الصور</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Button -->
+    <div class="whatsapp-btn" onclick="openWhatsApp()">
+        <i class="fab fa-whatsapp"></i>
+    </div>
+
+    <script>
+        // Add to cart functionality
+        const addButtons = document.querySelectorAll('.btn-add');
+        addButtons.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                this.innerHTML = '<i class="fas fa-check"></i> تمت الإضافة';
+                this.style.background = '#27ae60';
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-cart-plus"></i> أضف للسلة';
+                    this.style.background = '#3498db';
+                }, 2000);
+            });
+        });
+
+        // Favorite functionality
+        const favButtons = document.querySelectorAll('.btn-fav');
+        favButtons.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('fas')) {
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                    this.style.background = '#ecf0f1';
+                    this.style.color = '#95a5a6';
+                } else {
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                    this.style.background = '#ff4757';
+                    this.style.color = 'white';
+                }
+            });
+        });
+
+        // WhatsApp function
+        function openWhatsApp() {
+            window.open('https://wa.me/YOUR_PHONE_NUMBER', '_blank');
+        }
+
+        // Product card click
+        const productCards = document.querySelectorAll('.product-card');
+        productCards.forEach(card => {
+            card.addEventListener('click', function() {
+                alert('عرض تفاصيل المنتج');
+            });
+        });
+
+        // Sidebar icons animation
+        const sidebarIcons = document.querySelectorAll('.sidebar-icon');
+        sidebarIcons.forEach(icon => {
+            icon.addEventListener('click', function() {
+                sidebarIcons.forEach(i => i.style.transform = 'scale(1)');
+                this.style.transform = 'scale(1.2)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 300);
+            });
+        });
+
+        // Stats animation on load
+        window.addEventListener('load', () => {
+            const statCards = document.querySelectorAll('.stat-card');
+            statCards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(30px)';
+                    setTimeout(() => {
+                        card.style.transition = 'all 0.6s ease';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 50);
+                }, index * 150);
+            });
+        });
+    </script>
+</body>
+</html>
